@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBE FUNDS - Banking Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Container -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 class="brand-logo">VIBE FUNDS</h1>
+                <p class="brand-tagline">Seamless Money Transfer</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <h2>Login to Your Account</h2>
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+                <p class="auth-toggle">Don't have an account? <span class="link" onclick="toggleAuthForms()">Sign up</span></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="auth-form">
+                <h2>Create Your Account</h2>
+                <div class="form-group">
+                    <label for="signupFullName">Full Name</label>
+                    <input type="text" id="signupFullName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" placeholder="Choose a unique username">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" placeholder="Enter your email address">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" placeholder="Create a strong password">
+                </div>
+                <button class="btn btn-primary" onclick="handleSignup()">Create Account</button>
+                <p class="auth-toggle">Already have an account? <span class="link" onclick="toggleAuthForms()">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="brand-logo">VIBE FUNDS</h1>
+                <div class="user-menu">
+                    <span id="userGreeting" class="user-greeting">Welcome</span>
+                    <button class="btn btn-secondary" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showDashboard()" class="nav-item active" data-section="dashboard">Dashboard</a></li>
+                    <li><a href="#" onclick="showSend()" class="nav-item" data-section="send">Send Money</a></li>
+                    <li><a href="#" onclick="showReceive()" class="nav-item" data-section="receive">Receive Money</a></li>
+                    <li><a href="#" onclick="showTransactions()" class="nav-item" data-section="transactions">Transactions</a></li>
+                </ul>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section active">
+                    <div class="section-header">
+                        <h2>Dashboard</h2>
+                        <p class="section-subtitle">Welcome back to your account</p>
+                    </div>
+
+                    <!-- Account Info Card -->
+                    <div class="card account-info-card">
+                        <div class="account-info-item">
+                            <span class="account-label">Account Number</span>
+                            <span class="account-number" id="displayAccountNumber">-</span>
+                        </div>
+                    </div>
+
+                    <!-- Balance Card -->
+                    <div class="card balance-card">
+                        <div class="card-header">
+                            <h3>Account Balance</h3>
+                        </div>
+                        <div class="balance-display">
+                            <p class="balance-label">Total Balance</p>
+                            <p class="balance-amount" id="displayBalance">$0.00</p>
+                        </div>
+                        <div class="balance-actions">
+                            <button class="btn btn-action" onclick="showSend()">Send Money</button>
+                            <button class="btn btn-action btn-secondary" onclick="showReceive()">Request Money</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Sent</div>
+                            <div class="stat-value" id="totalSent">$0.00</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Total Received</div>
+                            <div class="stat-value" id="totalReceived">$0.00</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Transactions</div>
+                            <div class="stat-value" id="transactionCount">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Transactions</h3>
+                        </div>
+                        <div id="recentTransactions" class="transactions-list">
+                            <p class="empty-state">No transactions yet</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Send Money Section -->
+                <section id="send" class="section">
+                    <div class="section-header">
+                        <h2>Send Money</h2>
+                        <p class="section-subtitle">Transfer funds to another user</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="form-group">
+                            <label for="recipientUsername">Recipient Account Number</label>
+                            <input type="text" id="recipientUsername" placeholder="Enter recipient's account number (e.g., 1001234567)">
+                            <small class="form-hint">Enter the 10-digit account number of the person you want to send money to</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sendAmount">Amount</label>
+                            <div class="amount-input">
+                                <span class="currency-symbol">$</span>
+                                <input type="number" id="sendAmount" placeholder="0.00" min="0.01" step="0.01">
+                            </div>
+                            <small class="form-hint">Maximum available: <span id="maxAvailable">$0.00</span></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sendNote">Note (Optional)</label>
+                            <input type="text" id="sendNote" placeholder="Add a note for the recipient">
+                        </div>
+
+                        <button class="btn btn-primary" onclick="handleSendMoney()">Send Money</button>
+                    </div>
+                </section>
+
+                <!-- Receive Money Section -->
+                <section id="receive" class="section">
+                    <div class="section-header">
+                        <h2>Request Money</h2>
+                        <p class="section-subtitle">Request funds from another user</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="form-group">
+                            <label for="requesterUsername">From Username</label>
+                            <input type="text" id="requesterUsername" placeholder="Enter username of person to request from">
+                            <small class="form-hint">Enter the username of the person you want to request money from</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestAmount">Amount</label>
+                            <div class="amount-input">
+                                <span class="currency-symbol">$</span>
+                                <input type="number" id="requestAmount" placeholder="0.00" min="0.01" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestNote">Reason (Optional)</label>
+                            <input type="text" id="requestNote" placeholder="What is this payment for?">
+                        </div>
+
+                        <button class="btn btn-primary" onclick="handleRequestMoney()">Send Request</button>
+                    </div>
+                </section>
+
+                <!-- Transactions Section -->
+                <section id="transactions" class="section">
+                    <div class="section-header">
+                        <h2>Transaction History</h2>
+                        <p class="section-subtitle">View all your transactions</p>
+                    </div>
+
+                    <div class="card">
+                        <div id="allTransactions" class="transactions-list">
+                            <p class="empty-state">No transactions yet</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Notifications -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content notification">
+            <p id="notificationMessage"></p>
+            <button class="btn btn-primary" onclick="closeNotification()">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VIBE FUNDS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="brand-logo">VIBE FUNDS</h1>
+                <div class="header-user">
+                    <span id="userDisplay" class="user-name">Welcome!</span>
+                    <a href="/logout" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Balance Card -->
+            <section class="card balance-card">
+                <div class="balance-content">
+                    <h2 class="balance-label">Your Balance</h2>
+                    <div class="balance-amount">
+                        $<span id="balanceAmount">0.00</span>
+                    </div>
+                    <p class="balance-info">Available funds</p>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-buttons">
+                <button class="btn btn-action btn-send" id="sendBtn">
+                    <span class="icon">↑</span>
+                    Send Money
+                </button>
+                <button class="btn btn-action btn-receive" id="receiveBtn">
+                    <span class="icon">↓</span>
+                    Receive Money
+                </button>
+            </section>
+
+            <!-- Send Money Modal -->
+            <div id="sendModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Send Money</h2>
+                        <button class="modal-close" id="closeSendModal">&times;</button>
+                    </div>
+                    
+                    <form id="sendForm" class="modal-form">
+                        <div class="form-group">
+                            <label for="receiverUsername">Send To (Username)</label>
+                            <input 
+                                type="text" 
+                                id="receiverUsername" 
+                                placeholder="Enter recipient's username"
+                                autocomplete="off"
+                                required
+                            >
+                            <div id="userSuggestions" class="suggestions-dropdown" style="display: none;"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sendAmount">Amount ($)</label>
+                            <input 
+                                type="number" 
+                                id="sendAmount" 
+                                placeholder="0.00"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sendDescription">Description (Optional)</label>
+                            <input 
+                                type="text" 
+                                id="sendDescription" 
+                                placeholder="Add a note..."
+                                maxlength="200"
+                            >
+                        </div>
+                        
+                        <div id="sendError" class="error-message" style="display: none;"></div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Send Money</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Receive Money Modal -->
+            <div id="receiveModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Receive Money</h2>
+                        <button class="modal-close" id="closeReceiveModal">&times;</button>
+                    </div>
+                    
+                    <div class="receive-content">
+                        <p class="receive-info">Your account is ready to receive payments.</p>
+                        
+                        <div class="receive-info-box">
+                            <label>Share your username with others:</label>
+                            <div class="username-display">
+                                <span id="displayUsername">username</span>
+                                <button type="button" class="btn btn-small btn-secondary" id="copyUsernameBtn">Copy</button>
+                            </div>
+                        </div>
+                        
+                        <p class="receive-note">Others can send you money using this username. You'll receive the funds instantly!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <section class="card transactions-card">
+                <div class="transactions-header">
+                    <h2>Recent Transactions</h2>
+                    <button class="btn btn-secondary btn-small" id="refreshBtn">Refresh</button>
+                </div>
+                
+                <div id="transactionsList" class="transactions-list">
+                    <p class="loading">Loading transactions...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

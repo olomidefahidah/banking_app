@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Send Money - VIBE FUNDS{% endblock %}
+
+{% block content %}
+<!-- Main App Container -->
+<div id="appContainer" class="app-container">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="brand-logo">VIBE FUNDS</h1>
+            <div class="user-menu">
+                <span class="user-greeting">Welcome, {{ user.full_name }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('dashboard') }}" class="nav-item" data-section="dashboard">Dashboard</a></li>
+                <li><a href="{{ url_for('send') }}" class="nav-item active" data-section="send">Send Money</a></li>
+                <li><a href="{{ url_for('receive') }}" class="nav-item" data-section="receive">Receive Money</a></li>
+                <li><a href="{{ url_for('transactions') }}" class="nav-item" data-section="transactions">Transactions</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Send Money Section -->
+            <section id="send" class="section active">
+                <div class="section-header">
+                    <h2>Send Money</h2>
+                    <p class="section-subtitle">Transfer funds to another user</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="card">
+                    <form method="POST" action="{{ url_for('send') }}">
+                        <div class="form-group">
+                            <label for="recipient_username">Recipient Username</label>
+                            <input type="text" id="recipient_username" name="recipient_username" placeholder="Enter recipient's username" required>
+                            <small class="form-hint">Enter the username of the person you want to send money to</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <div class="amount-input">
+                                <span class="currency-symbol">$</span>
+                                <input type="number" id="amount" name="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+                            <small class="form-hint">Maximum available: ${{ "%.2f"|format(user.balance) }}</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="note">Note (Optional)</label>
+                            <input type="text" id="note" name="note" placeholder="Add a note for the recipient">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Money</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+{% endblock %}

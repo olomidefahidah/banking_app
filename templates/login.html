@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Login - VIBE FUNDS{% endblock %}
+
+{% block content %}
+<!-- Auth Container -->
+<div id="authContainer" class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="brand-logo">VIBE FUNDS</h1>
+            <p class="brand-tagline">Seamless Money Transfer</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-form active">
+            <h2>Login to Your Account</h2>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p class="auth-toggle">Don't have an account? <a href="{{ url_for('signup') }}" class="link">Sign up</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

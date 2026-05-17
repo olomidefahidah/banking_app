@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VIBE FUNDS</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>VIBE FUNDS</h1>
+      <p class="tag">Professional demo banking app</p>
+    </header>
+
+    <main class="main">
+      <section class="auth">
+        <div class="card">
+          <h2>Login</h2>
+          <input id="loginUser" placeholder="Username">
+          <input id="loginPass" type="password" placeholder="Password">
+          <button id="btnLogin">Login</button>
+          <p>or <a id="showSignup">Create account</a></p>
+        </div>
+
+        <div class="card" id="signupCard" style="display:none;">
+          <h2>Sign up</h2>
+          <input id="suName" placeholder="Full name">
+          <input id="suUser" placeholder="Username">
+          <input id="suEmail" placeholder="Email">
+          <input id="suPass" type="password" placeholder="Password">
+          <button id="btnSignup">Create account</button>
+          <p>or <a id="showLogin">Login</a></p>
+        </div>
+      </section>
+
+      <section class="app" style="display:none;">
+        <div class="card balance">
+          <h2>Balance</h2>
+          <div id="balance" class="big">$0.00</div>
+        </div>
+
+        <div class="card send">
+          <h2>Send Money</h2>
+          <input id="sendTo" placeholder="Recipient username">
+          <input id="sendAmount" placeholder="Amount">
+          <input id="sendNote" placeholder="Note (optional)">
+          <button id="btnSend">Send</button>
+        </div>
+
+        <div class="card receive">
+          <h2>Request Money</h2>
+          <input id="reqFrom" placeholder="From username">
+          <input id="reqAmount" placeholder="Amount">
+          <button id="btnRequest">Request</button>
+        </div>
+
+        <div class="card txs">
+          <h2>Transactions</h2>
+          <div id="txList">No transactions yet</div>
+        </div>
+
+        <button id="btnLogout" class="logout">Logout</button>
+      </section>
+    </main>
+
+    <footer class="footer">&copy; VIBE FUNDS</footer>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>

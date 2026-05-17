@@ -1,0 +1,40 @@
+{
+  "users": {
+    "alice": {
+      "username": "alice",
+      "balance": 250.0
+    },
+    "bob": {
+      "username": "bob",
+      "balance": 125.5
+    },
+    "fahi": {
+      "username": "fahi",
+      "balance": 100.0
+    },
+    "tester123": {
+      "username": "tester123",
+      "balance": 100.0
+    }
+  },
+  "tx": {
+    "alice": [
+      {
+        "time": "2026-01-10 09:00:00",
+        "type": "credit",
+        "amount": 250,
+        "note": "initial"
+      }
+    ],
+    "bob": [
+      {
+        "time": "2026-02-14 12:00:00",
+        "type": "credit",
+        "amount": 125.5,
+        "note": "initial"
+      }
+    ],
+    "fahi": [],
+    "tester123": []
+  }
+}

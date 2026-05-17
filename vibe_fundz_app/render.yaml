@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: vibe-funds
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/user-info
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0

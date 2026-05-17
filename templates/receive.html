@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Request Money - VIBE FUNDS{% endblock %}
+
+{% block content %}
+<!-- Main App Container -->
+<div id="appContainer" class="app-container">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="brand-logo">VIBE FUNDS</h1>
+            <div class="user-menu">
+                <span class="user-greeting">Welcome, {{ user.full_name }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('dashboard') }}" class="nav-item" data-section="dashboard">Dashboard</a></li>
+                <li><a href="{{ url_for('send') }}" class="nav-item" data-section="send">Send Money</a></li>
+                <li><a href="{{ url_for('receive') }}" class="nav-item active" data-section="receive">Receive Money</a></li>
+                <li><a href="{{ url_for('transactions') }}" class="nav-item" data-section="transactions">Transactions</a></li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Receive Money Section -->
+            <section id="receive" class="section active">
+                <div class="section-header">
+                    <h2>Request Money</h2>
+                    <p class="section-subtitle">Request funds from another user</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="card">
+                    <form method="POST" action="{{ url_for('receive') }}">
+                        <div class="form-group">
+                            <label for="requester_username">From Username</label>
+                            <input type="text" id="requester_username" name="requester_username" placeholder="Enter username of person to request from" required>
+                            <small class="form-hint">Enter the username of the person you want to request money from</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <div class="amount-input">
+                                <span class="currency-symbol">$</span>
+                                <input type="number" id="request_amount" name="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reason">Reason (Optional)</label>
+                            <input type="text" id="reason" name="reason" placeholder="What is this payment for?">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Request</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+{% endblock %}

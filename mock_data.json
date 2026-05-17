@@ -1,0 +1,77 @@
+{
+  "users": {
+    "john_smith": {
+      "username": "john_smith",
+      "full_name": "John Smith",
+      "email": "john@example.com",
+      "password": "password123",
+      "balance": 5500.0
+    },
+    "sarah_jones": {
+      "username": "sarah_jones",
+      "full_name": "Sarah Jones",
+      "email": "sarah@example.com",
+      "password": "password123",
+      "balance": 3500.0
+    },
+    "mike_wilson": {
+      "username": "mike_wilson",
+      "full_name": "Mike Wilson",
+      "email": "mike@example.com",
+      "password": "password123",
+      "balance": 8200.0
+    },
+    "emma_davis": {
+      "username": "emma_davis",
+      "full_name": "Emma Davis",
+      "email": "emma@example.com",
+      "password": "password123",
+      "balance": 4100.0
+    },
+    "fahidah@26": {
+      "username": "fahidah@26",
+      "full_name": "fahidah",
+      "email": "olomidefahidah@gmail.com",
+      "password": "1234567890",
+      "balance": 500.0
+    }
+  },
+  "transactions": [
+    {
+      "id": 1,
+      "from_user": "john_smith",
+      "to_user": "sarah_jones",
+      "amount": 150.0,
+      "note": "Dinner payment",
+      "timestamp": "2026-05-11T09:22:18.210507",
+      "type": "sent"
+    },
+    {
+      "id": 2,
+      "from_user": "mike_wilson",
+      "to_user": "john_smith",
+      "amount": 200.0,
+      "note": "Concert tickets",
+      "timestamp": "2026-05-11T09:22:18.210530",
+      "type": "received"
+    },
+    {
+      "id": 3,
+      "from_user": "sarah_jones",
+      "to_user": "emma_davis",
+      "amount": 75.0,
+      "note": "Coffee",
+      "timestamp": "2026-05-11T09:22:18.210532",
+      "type": "sent"
+    },
+    {
+      "id": 4,
+      "from_user": "fahidah@26",
+      "to_user": "john_smith",
+      "amount": 500.0,
+      "note": "use am guide eje",
+      "timestamp": "2026-05-11T09:25:57.313215",
+      "type": "sent"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBE FUNDS</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>VIBE FUNDS</h1>
+          <p>Secure mock banking, crafted for portfolio review.</p>
+        </div>
+      </div>
+      <button id="logoutButton" class="ghost-button" hidden>Logout</button>
+    </header>
+
+    <main class="main-grid">
+      <section class="welcome-panel">
+        <div class="hero-card">
+          <h2>Welcome to VIBE FUNDS</h2>
+          <p>Sign in or create an account to access your balance, send funds, and request money from other users.</p>
+        </div>
+
+        <div class="auth-card" id="authCard">
+          <div class="auth-toggle">
+            <button class="toggle active" id="showLogin">Login</button>
+            <button class="toggle" id="showSignup">Sign Up</button>
+          </div>
+
+          <form id="loginForm" class="form-panel">
+            <label>Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password">
+            <button type="button" id="loginButton" class="primary-button">Sign in</button>
+          </form>
+
+          <form id="signupForm" class="form-panel hidden">
+            <label>Full name</label>
+            <input type="text" id="signupName" placeholder="Enter full name" autocomplete="name">
+            <label>Username</label>
+            <input type="text" id="signupUsername" placeholder="Username" autocomplete="username">
+            <label>Email</label>
+            <input type="email" id="signupEmail" placeholder="Email address" autocomplete="email">
+            <label>Password</label>
+            <input type="password" id="signupPassword" placeholder="Create password" autocomplete="new-password">
+            <button type="button" id="signupButton" class="primary-button">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard-panel hidden" id="dashboardPanel">
+        <div class="dashboard-grid">
+          <article class="info-card balance-card">
+            <div class="card-header">
+              <span>Account balance</span>
+              <span class="status-pill">Live demo</span>
+            </div>
+            <div class="balance-value" id="balanceValue">$0.00</div>
+            <p class="subtext">Your demo balance is updated in real time after transfers.</p>
+          </article>
+
+          <article class="action-card">
+            <h3>Send funds</h3>
+            <label>Recipient username</label>
+            <input type="text" id="sendRecipient" placeholder="example_user">
+            <label>Amount (USD)</label>
+            <input type="number" id="sendAmount" placeholder="100" min="1" step="0.01">
+            <label>Note</label>
+            <input type="text" id="sendNote" placeholder="Payment description">
+            <button id="sendButton" class="primary-button">Send now</button>
+          </article>
+
+          <article class="action-card">
+            <h3>Request money</h3>
+            <label>From username</label>
+            <input type="text" id="requestFrom" placeholder="colleague_name">
+            <label>Amount (USD)</label>
+            <input type="number" id="requestAmount" placeholder="50" min="1" step="0.01">
+            <label>Purpose</label>
+            <input type="text" id="requestNote" placeholder="Invoice, rent, transfer">
+            <button id="requestButton" class="secondary-button">Create request</button>
+          </article>
+
+          <article class="activity-card">
+            <div class="card-header">
+              <h3>Recent activity</h3>
+              <span id="activityCount">0 items</span>
+            </div>
+            <div class="activity-list" id="activityList">
+              <div class="placeholder">No transactions yet. Send or request to populate your feed.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/js/script.js"></script>
+</body>
+</html>

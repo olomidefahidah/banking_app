@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VIBE FUNDS — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">VIBE FUNDS</div>
+    <nav class="nav">
+      <button id="btn-login" class="btn ghost">Log in</button>
+      <button id="btn-signup" class="btn primary">Sign up</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <div class="hero-left">
+        <h1>VIBE FUNDS</h1>
+        <p class="lead">Fast. Clean. Mock banking for demos and projects.</p>
+        <div class="row">
+          <button id="hero-signup" class="btn primary">Get started</button>
+          <button id="hero-login" class="btn ghost">Learn more</button>
+        </div>
+      </div>
+      <div class="hero-right card">
+        <h3>Create your VIBE FUNDS account</h3>
+        <div class="form-group">
+          <input id="signup-name" placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <input id="signup-email" placeholder="Email address" />
+        </div>
+        <div class="form-group">
+          <input id="signup-username" placeholder="Choose a username" />
+        </div>
+        <div class="form-group">
+          <input id="signup-password" type="password" placeholder="Choose a password" />
+        </div>
+        <button id="btn-create" class="btn primary">Create account</button>
+        <p class="muted small" style="margin-top:12px">Already registered? Enter your username below to log in.</p>
+        <div class="row" style="margin-top:12px">
+          <input id="username-input" placeholder="Enter username" />
+          <button id="btn-enter" class="btn ghost">Log in</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="card hidden">
+      <div class="dash-header">
+        <div>
+          <h3 id="dash-username">Hello, </h3>
+          <p class="muted">Your personalized mock finance dashboard.</p>
+        </div>
+        <div class="balance">Balance: <span id="balance-amount">$0.00</span></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <h4>Accounts</h4>
+          <p>One virtual account</p>
+        </div>
+        <div class="stat-card">
+          <h4>Security</h4>
+          <p>Safe demo environment</p>
+        </div>
+        <div class="stat-card">
+          <h4>Experience</h4>
+          <p>Fast, modern interface</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card small">
+          <h4>Send</h4>
+          <input id="send-to" placeholder="Recipient username" />
+          <input id="send-amount" placeholder="Amount (USD)" />
+          <button id="btn-send" class="btn primary">Send</button>
+          <div id="send-msg" class="muted"></div>
+        </div>
+
+        <div class="card small">
+          <h4>Receive</h4>
+          <p>Your username: <strong id="receive-username"></strong></p>
+          <p class="muted">Share this username to receive mock funds.</p>
+        </div>
+
+        <div class="card transactions">
+          <h4>Transaction history</h4>
+          <ul id="tx-list"></ul>
+        </div>
+      </div>
+
+      <div class="card small manage-funds">
+        <h4>Manage Funds</h4>
+        <div class="row">
+          <input id="credit-amount" placeholder="Credit amount (USD)" />
+          <button id="btn-credit" class="btn primary">Credit</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="debit-amount" placeholder="Debit amount (USD)" />
+          <button id="btn-debit" class="btn ghost">Debit</button>
+        </div>
+        <div id="funds-msg" class="muted" style="margin-top:8px"></div>
+      </div>
+
+      <div class="row between">
+        <button id="btn-logout" class="btn">Log out</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
